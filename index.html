@@ -1,64 +1,99 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sports Website</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f2f2f2;
-            margin: 0;
-        }
-        header {
-            background-color: #003366;
-            color: white;
-            padding: 20px;
-            text-align: center;
-        }
-        nav {
-            background-color: #0055aa;
-            padding: 10px;
-            text-align: center;
-        }
-        nav a {
-            color: white;
-            margin: 10px;
-            text-decoration: none;
-            font-weight: bold;
-        }
-        section {
-            background-color: white;
-            max-width: 800px;
-            margin: 30px auto;
-            padding: 20px;
-            text-align: center;
-        }
-    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-<header>
+<header class="m3-top-app-bar">
     <h1>Sports Website</h1>
-    <p>Discover different popular sports</p>
+    <a href="Football.html" class="m3-nav-link">Football</a>
+    <a href="Basketball.html" class="m3-nav-link">Basketball</a>
+    <a href="Tennis.html" class="m3-nav-link">Tennis</a>
+    <a href="Swimming.html" class="m3-nav-link">Swimming</a>
+    <a href="Athletics.html" class="m3-nav-link">Athletics</a>
+    <a href="Volleyball.html" class="m3-nav-link">Volleyball</a>
+
 </header>
 
-<nav>
-    <a href="Football.html">Football</a>
-    <a href="Basketball.html">Basketball</a>
-    <a href="Tennis.html">Tennis</a>
-    <a href="Swimming.html">Swimming</a>
-    <a href="Athletics.html">Athletics</a>
-    <a href="Volleyball.html">Volleyball</a>
-</nav>
-
-<section>
-    <h2>About This Website</h2>
-    <p>
-        This website presents six different sports.
-        Each page contains information, facts, and an image of the sport.
-        The website was created using HTML.
-    </p>
+<section class="hero-section">
+    <h2 class="fade-in">Sports Website</h2>
+    <p class="fade-in" style="animation-delay: 0.5s;">Discover different popular sports</p>
 </section>
+
+<div class="container">
+    <div class="m3-card fade-in" style="animation-delay: 1.2s;">
+        <h2>About This Website</h2>
+        <p>
+            This website presents six different sports.
+            Each page contains information, facts, and an image of the sport.
+            The website was created using HTML.
+        </p>
+    </div>
+
+    <div class="carousel-container fade-in" style="animation-delay: 1.3s;">
+        <button class="carousel-btn" id="prevBtn" aria-label="Previous">&lt;</button>
+        <div class="sport-grid" id="sportCarousel">
+            <a href="Football.html" class="sport-card">
+                <img src="Football.jpg" alt="Football">
+                <div class="content">
+                    <h3>Football</h3>
+                </div>
+            </a>
+            <a href="Basketball.html" class="sport-card">
+                <img src="Basketball.jpg" alt="Basketball">
+                <div class="content">
+                    <h3>Basketball</h3>
+                </div>
+            </a>
+            <a href="Tennis.html" class="sport-card">
+                <img src="Tennis.jpg" alt="Tennis">
+                <div class="content">
+                    <h3>Tennis</h3>
+                </div>
+            </a>
+            <a href="Swimming.html" class="sport-card">
+                <img src="Swimming.jpg" alt="Swimming">
+                <div class="content">
+                    <h3>Swimming</h3>
+                </div>
+            </a>
+            <a href="Athletics.html" class="sport-card">
+                <img src="Athletics.jpg" alt="Athletics">
+                <div class="content">
+                    <h3>Athletics</h3>
+                </div>
+            </a>
+            <a href="Volleyball.html" class="sport-card">
+                <img src="Volleyball.jpg" alt="Volleyball">
+                <div class="content">
+                    <h3>Volleyball</h3>
+                </div>
+            </a>
+        </div>
+        <button class="carousel-btn" id="nextBtn" aria-label="Next">&gt;</button>
+    </div>
+</div>
+
+<script>
+    const carousel = document.getElementById('sportCarousel');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    prevBtn.addEventListener('click', () => {
+        carousel.scrollBy({ left: -320, behavior: 'smooth' });
+    });
+
+    nextBtn.addEventListener('click', () => {
+        carousel.scrollBy({ left: 320, behavior: 'smooth' });
+    });
+</script>
 
 </body>
 </html>
